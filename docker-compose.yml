@@ -1,0 +1,21 @@
+services:
+  x1m-chat:
+    build: .
+    container_name: x1m-chat
+    restart: unless-stopped
+    ports:
+      - "3001:3001"
+    environment:
+      NODE_ENV: production
+      PORT: 3001
+      HOST: 0.0.0.0
+      DATA_DIR: /app/data
+      # 通过 HTTPS 反向代理访问时改为 "true"
+      COOKIE_SECURE: "false"
+      TRUST_PROXY: "0"
+      MAX_UPLOAD_MB: "20"
+    volumes:
+      - x1m-data:/app/data
+
+volumes:
+  x1m-data:
