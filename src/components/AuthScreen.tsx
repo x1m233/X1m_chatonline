@@ -8,6 +8,7 @@ import {
   LoaderCircle,
   LockKeyhole,
   Palette,
+  ScrollText,
   Sparkles,
   UserRound,
   WifiOff,
@@ -22,9 +23,11 @@ type Mode = 'login' | 'register';
 export function AuthScreen({
   onAuthenticated,
   onOpenThemes,
+  onOpenChangelog,
 }: {
   onAuthenticated: () => Promise<void>;
   onOpenThemes: () => void;
+  onOpenChangelog: () => void;
 }) {
   const [mode, setMode] = useState<Mode>('login');
   const [username, setUsername] = useState('');
@@ -106,10 +109,16 @@ export function AuthScreen({
       <div className="auth-orb auth-orb-two" aria-hidden="true" />
       <header className="auth-topbar">
         <Logo />
-        <button type="button" className="glass-pill" onClick={onOpenThemes}>
-          <Palette size={15} />
-          切换皮肤
-        </button>
+        <div className="auth-top-actions">
+          <button type="button" className="glass-pill" onClick={onOpenChangelog}>
+            <ScrollText size={15} />
+            更新日志
+          </button>
+          <button type="button" className="glass-pill" onClick={onOpenThemes}>
+            <Palette size={15} />
+            切换皮肤
+          </button>
+        </div>
       </header>
 
       <main className="auth-layout">

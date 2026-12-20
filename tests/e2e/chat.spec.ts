@@ -249,3 +249,36 @@ test('user-supplied html stays inert and mobile layout works', async ({ browser 
   expect(overflow.scrollWidth).toBeLessThanOrEqual(overflow.clientWidth);
   await mobile.close();
 });
+
+test('in-app changelog exposes current and both legacy histories', async ({ browser }) => {
+  const context = await browser.newContext({ viewport: { width: 1280, height: 900 } });
+  const page = await context.newPage();
+  const errors: string[] = [];
+  page.on('pageerror', (error) => errors.push(error.message));
+  await page.goto('/');
+
+  await page.getByRole('button', { name: '更新日志' }).click();
+  await expect(page.locator('.modal-head-copy h2')).toHaveText('更新日志');
+  await expect(page.locator('.changelog-card').first()).toContainText('2.0.0');
+  await expect(page.locator('.changelog-card').first()).toContainText('当前版本');
+
+  await page.getByTestId('changelog-tab-legacy0').click();
+  await expect(page.locator('.changelog-card').first()).toContainText('0.1.8-alpha');
+  await expect(page.locator('.changelog-card').first()).toContainText('CS2');
+  await expect(page.locator('.changelog-card').last()).toContainText('0.0.1-alpha');
+  await expect(page.locator('.changelog-list')).not.toContainText('hh15635182931');
+
+  await page.getByTestId('changelog-tab-legacy1').click();
+  await expect(page.locator('.changelog-card').first()).toContainText('Release 1.0.1');
+  await expect(page.locator('.changelog-card').last()).toContainText('Beta v0.1.0');
+  await page.locator('.modal-card').getByRole('button', { name: '关闭' }).click();
+
+  await page.getByRole('button', { name: /以游客身份快速体验/ }).click();
+  await expect(page.locator('.app-shell')).toBeVisible();
+  await page.locator('.chat-header-actions').getByRole('button', { name: '更新日志' }).click();
+  await expect(page.locator('.changelog-card').first()).toContainText('2.0.0');
+  await page.getByTestId('changelog-tab-legacy0').click();
+  await expect(page.locator('.changelog-card').first()).toContainText('0.1.8-alpha');
+  expect(errors).toEqual([]);
+  await context.close();
+});

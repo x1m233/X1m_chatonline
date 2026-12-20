@@ -1,5 +1,5 @@
 import type { CSSProperties } from 'react';
-import { Info, Menu, Palette, Search } from 'lucide-react';
+import { Info, Menu, Palette, Search, ScrollText } from 'lucide-react';
 import type { ConversationSummary } from '@shared/types';
 import { accentHex, cn, formatLastSeen } from '@/lib/utils';
 import { Avatar } from './Avatar';
@@ -12,6 +12,7 @@ export function ChatHeader({
   onToggleDetails,
   onOpenPalette,
   onOpenThemes,
+  onOpenChangelog,
 }: {
   conversation: ConversationSummary;
   typingNames: string[];
@@ -20,6 +21,7 @@ export function ChatHeader({
   onToggleDetails: () => void;
   onOpenPalette: () => void;
   onOpenThemes: () => void;
+  onOpenChangelog: () => void;
 }) {
   const isDm = conversation.type === 'dm';
   const peer = conversation.peer;
@@ -60,6 +62,9 @@ export function ChatHeader({
       <div className="chat-header-actions">
         <button type="button" className="icon-btn header-action search-action" onClick={onOpenPalette} aria-label="搜索" title="搜索 (Ctrl / ⌘ + K)">
           <Search size={18} />
+        </button>
+        <button type="button" className="icon-btn header-action" onClick={onOpenChangelog} aria-label="更新日志" title="更新日志">
+          <ScrollText size={18} />
         </button>
         <button type="button" className="icon-btn header-action" onClick={onOpenThemes} aria-label="切换主题皮肤" title="主题皮肤">
           <Palette size={18} />

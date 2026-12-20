@@ -4607,6 +4607,246 @@ kbd {
 }
 
 /* ==========================================================================
+   In-app changelog
+   ========================================================================== */
+
+.auth-top-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.changelog-modal .modal-body {
+  padding-top: 0;
+}
+
+.changelog-tabs {
+  display: flex;
+  gap: 4px;
+  padding: 4px;
+  margin-bottom: 10px;
+  border-radius: 15px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+}
+
+.changelog-tab {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 8px;
+  border: none;
+  border-radius: 11px;
+  background: transparent;
+  color: var(--text-3);
+  transition: background 0.16s ease, color 0.16s ease, box-shadow 0.16s ease;
+}
+
+.changelog-tab b {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: inherit;
+}
+
+.changelog-tab small {
+  font-size: 9.5px;
+  color: var(--text-3);
+  white-space: nowrap;
+  letter-spacing: 0.01em;
+}
+
+.changelog-tab:hover {
+  color: var(--text-2);
+}
+
+.changelog-tab.active {
+  background: var(--panel-strong);
+  color: var(--primary);
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+}
+
+.changelog-context {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  padding: 9px 11px;
+  margin-bottom: 12px;
+  border-radius: 12px;
+  border: 1px solid color-mix(in srgb, var(--primary) 20%, transparent);
+  background: var(--primary-soft);
+  color: var(--text-2);
+  font-size: 11.5px;
+  line-height: 1.55;
+}
+
+.changelog-context svg {
+  flex-shrink: 0;
+  margin-top: 2px;
+  color: var(--primary);
+}
+
+.changelog-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-right: 2px;
+}
+
+.changelog-entry {
+  display: flex;
+  align-items: stretch;
+  gap: 9px;
+}
+
+.changelog-rail {
+  width: 13px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 22px;
+}
+
+.changelog-dot {
+  width: 9px;
+  height: 9px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: var(--primary);
+  box-shadow: 0 0 0 4px var(--primary-soft);
+}
+
+.changelog-line {
+  flex: 1;
+  width: 1.5px;
+  margin-top: 6px;
+  border-radius: 2px;
+  background: linear-gradient(to bottom, var(--border-strong), transparent);
+}
+
+.changelog-card {
+  flex: 1;
+  min-width: 0;
+  padding: 13px 15px 14px;
+  border-radius: 16px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+}
+
+.changelog-entry-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 2px;
+}
+
+.changelog-version-line {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.changelog-version-line h3 {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 760;
+  letter-spacing: -0.015em;
+  color: var(--text);
+}
+
+.changelog-latest {
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: var(--bubble-own);
+  color: #fff;
+  font-size: 9.5px;
+  font-weight: 750;
+  white-space: nowrap;
+  box-shadow: 0 3px 8px color-mix(in srgb, var(--primary) 24%, transparent);
+}
+
+.changelog-entry-head time {
+  flex-shrink: 0;
+  color: var(--text-3);
+  font-size: 10.5px;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.cl-section {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: 11px 0 0;
+  color: var(--primary);
+  font-size: 11.5px;
+  font-weight: 750;
+  letter-spacing: 0.02em;
+}
+
+.cl-section::before {
+  content: '';
+  width: 5px;
+  height: 5px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: 0.8;
+}
+
+.cl-item {
+  display: flex;
+  gap: 7px;
+  margin-top: 4px;
+  color: var(--text-2);
+  font-size: 12px;
+  line-height: 1.62;
+}
+
+.cl-item.nested {
+  margin-left: 14px;
+  color: var(--text-3);
+  font-size: 11.5px;
+}
+
+.cl-marker {
+  flex-shrink: 0;
+  min-width: 8px;
+  color: var(--text-3);
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
+
+.cl-item strong {
+  color: var(--text);
+  font-weight: 700;
+}
+
+.cl-paragraph {
+  margin: 6px 0 0;
+  color: var(--text-2);
+  font-size: 12px;
+  line-height: 1.65;
+}
+
+.cl-item code,
+.cl-paragraph code {
+  padding: 1px 4px;
+  border-radius: 5px;
+  background: var(--surface-3);
+  color: var(--text);
+  font-family: 'Cascadia Code', 'SFMono-Regular', Consolas, monospace;
+  font-size: 11px;
+}
+
+/* ==========================================================================
    Density variant
    ========================================================================== */
 
@@ -5042,6 +5282,32 @@ kbd {
   .modal-foot .logout-btn {
     order: 3;
     width: 100%;
+  }
+
+  .changelog-tab small {
+    display: none;
+  }
+
+  .changelog-tab {
+    padding: 9px 6px;
+  }
+
+  .changelog-card {
+    padding: 11px 12px 12px;
+  }
+
+  .changelog-entry-head {
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+
+  .auth-top-actions {
+    gap: 6px;
+  }
+
+  .auth-top-actions .glass-pill {
+    padding: 7px 10px;
+    font-size: 11px;
   }
 }
 

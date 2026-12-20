@@ -22,6 +22,7 @@ import { createNonce, messagePreviewText, previewFromMessage, replySnippet } fro
 import { playNotificationChime } from '@/lib/sound';
 import { AuthScreen } from '@/components/AuthScreen';
 import { ChannelModal } from '@/components/ChannelModal';
+import { ChangelogModal } from '@/components/ChangelogModal';
 import { ChatHeader } from '@/components/ChatHeader';
 import { CommandPalette } from '@/components/CommandPalette';
 import { Composer, type ReplyTarget } from '@/components/Composer';
@@ -120,6 +121,7 @@ export default function App() {
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [detailsOpen, setDetailsOpen] = useState(() => (typeof window !== 'undefined' ? window.innerWidth >= 1360 : false));
   const [themesOpen, setThemesOpen] = useState(false);
+  const [changelogOpen, setChangelogOpen] = useState(false);
   const [profileOpen, setProfileOpen] = useState(false);
   const [channelModal, setChannelModal] = useState<ChannelModalState>(null);
   const [discoverOpen, setDiscoverOpen] = useState(false);
@@ -1090,6 +1092,7 @@ export default function App() {
             applyBootstrapData(data);
           }}
           onOpenThemes={() => setThemesOpen(true)}
+          onOpenChangelog={() => setChangelogOpen(true)}
         />
       )}
 
@@ -1121,6 +1124,7 @@ export default function App() {
                   onToggleDetails={() => setDetailsOpen((value) => !value)}
                   onOpenPalette={() => setPaletteOpen(true)}
                   onOpenThemes={() => setThemesOpen(true)}
+                  onOpenChangelog={() => setChangelogOpen(true)}
                 />
                 {connection !== 'online' && (
                   <div className={`connection-banner ${connection}`} role="status">
@@ -1211,6 +1215,8 @@ export default function App() {
           onClose={() => setThemesOpen(false)}
         />
       )}
+
+      {changelogOpen && <ChangelogModal onClose={() => setChangelogOpen(false)} />}
 
       {authenticated && profileOpen && (
         <ProfileModal
