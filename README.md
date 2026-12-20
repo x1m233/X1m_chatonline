@@ -199,7 +199,7 @@ docker compose up -d --build
 
 本次重构保留了原项目的核心产品愿景——频道、私聊、文件、表情与主题，同时替换了不可维护的单文件结构，并补全账号体系、服务端持久化、权限边界、上传安全、离线队列与自动化验证。旧版的 `404.html` 部署聊天记录、`.user.ini`、`.htaccess`、硬编码公网 IP 与过时脚本均已移除。
 
-完整变更见 [CHANGELOG.md](CHANGELOG.md)。
+完整变更见 [CHANGELOG.md](CHANGELOG.md)。旧版历史日志也已恢复保留：[1.x 原始更新日志](CHANGELOG.1.x.md)、[0.x 旧服务器更新日志](CHANGELOG.0.x-server.md)。
 
 ---
 
