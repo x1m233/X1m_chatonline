@@ -179,10 +179,14 @@ export async function createChatServer(options: ChatServerOptions = {}): Promise
           baseUri: ["'self'"],
           formAction: ["'self'"],
           frameAncestors: ["'none'"],
+          // Only emit HSTS / automatic HTTPS upgrades when the deployment is actually served over TLS.
+          upgradeInsecureRequests: null,
         },
       },
       crossOriginEmbedderPolicy: false,
+      crossOriginOpenerPolicy: secureCookies ? { policy: 'same-origin' } : false,
       crossOriginResourcePolicy: { policy: 'same-origin' },
+      strictTransportSecurity: secureCookies ? undefined : false,
     }),
   );
   app.use(compression());

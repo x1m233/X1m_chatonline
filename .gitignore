@@ -5,6 +5,7 @@ coverage/
 playwright-report/
 test-results/
 .tmp/
+.deploy/
 .env
 .env.local
 *.log
